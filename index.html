@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
 <meta name="robots" content="noindex, nofollow">
 <title>Лена, давайте создадим ваш сайт</title>
+<meta name="claude:search" content="Приветственная страница-анкета для будущего сайта адвоката. Человек отвечает на вопросы по 14 разделам, видит прогресс, черновик сохраняется в браузере, в конце ответы отправляются или скачиваются файлом. Элегантный дизайн с чёрно-белым портретом, кремовым фоном и золотыми акцентами, похож на премиальный сайт юриста.">
 <meta name="description" content="Анкета для создания сайта адвоката">
 <meta property="og:title" content="Лена, давайте создадим ваш сайт">
 <meta property="og:description" content="Анкета для будущего сайта адвоката: около 30–40 минут, черновик сохраняется сам.">
@@ -415,7 +416,7 @@ function renderQ(q){
 function go(i){
   current = i; state.__section = i; save();
   document.querySelectorAll("#navList button, #chips button").forEach(b=>b.classList.toggle("active", +b.dataset.i===i));
-  const chip = document.querySelector('#chips [data-i="'+i+'"]'); if (chip) chip.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  const chip = document.querySelector('#chips [data-i="'+i+'"]'); if (chip && chip.scrollIntoView) try{ chip.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); }catch(e){}
   const panel = document.getElementById("panel");
   if (i === FINISH){ panel.innerHTML = renderFinish(); bindFinish(); }
   else {
@@ -519,7 +520,7 @@ async function send(){
   }));
   btn.disabled = true; const old = btn.innerHTML; btn.textContent = "Отправляем…";
   try{
-    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.email), {
+    const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.email, {
       method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(payload)
     });
     const j = await r.json().catch(()=>({}));
@@ -536,8 +537,10 @@ async function send(){
 /* ===== Интерфейс ===== */
 const tb = document.getElementById("topbar");
 addEventListener("scroll", ()=>tb.classList.toggle("solid", scrollY > 40), {passive:true});
-const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
-document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+} else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
 
 buildNav();
 go(Math.min(current, FINISH));
