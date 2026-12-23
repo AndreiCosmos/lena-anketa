@@ -531,6 +531,9 @@ async function send(){
     if (r.ok && String(j.success) === "true"){
       btn.textContent = "Ответы отправлены ✓"; toast("Готово! Ответы ушли Андрею.", 4500); state.__sentAt = new Date().toISOString(); save();
       setTimeout(()=>{ btn.innerHTML = old; btn.disabled = false; }, 4000);
+    } else if (/activat/i.test(j.message || "")){
+      btn.innerHTML = old; btn.disabled = false;
+      toast("Сервис отправки ещё не подтверждён: Андрею пришло письмо для подтверждения. После этого отправьте ещё раз.", 7000);
     } else throw new Error(j.message || "Ошибка");
   }catch(e){
     btn.innerHTML = old; btn.disabled = false;
