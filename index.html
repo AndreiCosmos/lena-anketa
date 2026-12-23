@@ -416,7 +416,7 @@ function renderQ(q){
 function go(i){
   current = i; state.__section = i; save();
   document.querySelectorAll("#navList button, #chips button").forEach(b=>b.classList.toggle("active", +b.dataset.i===i));
-  const chip = document.querySelector('#chips [data-i="'+i+'"]'); if (chip && chip.scrollIntoView) try{ chip.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); }catch(e){}
+  const chip = document.querySelector('#chips [data-i="'+i+'"]'); if (chip){ const ch = chip.parentElement; try{ ch.scrollTo({left: chip.offsetLeft - ch.clientWidth/2 + chip.offsetWidth/2, behavior:"smooth"}); }catch(e){ ch.scrollLeft = chip.offsetLeft; } }
   const panel = document.getElementById("panel");
   if (i === FINISH){ panel.innerHTML = renderFinish(); bindFinish(); }
   else {
