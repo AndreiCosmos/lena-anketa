@@ -520,9 +520,13 @@ async function send(){
   }));
   btn.disabled = true; const old = btn.innerHTML; btn.textContent = "Отправляем…";
   try{
+    const ctrl = ("AbortController" in window) ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(()=>ctrl.abort(), 25000) : null;
     const r = await fetch("https://formsubmit.co/ajax/" + CONFIG.email, {
-      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(payload)
+      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     });
+    if (timer) clearTimeout(timer);
     const j = await r.json().catch(()=>({}));
     if (r.ok && String(j.success) === "true"){
       btn.textContent = "Ответы отправлены ✓"; toast("Готово! Ответы ушли Андрею.", 4500); state.__sentAt = new Date().toISOString(); save();
