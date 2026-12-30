@@ -248,3 +248,5 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px;
   .reveal,.load{opacity:1;transform:none}
 }
 .case-top .redact{background:#3a3d44}
+h1 .redact,h2 .redact,h3 .redact,.tl .yr .redact,.case-top .redact{display:inline-block;line-height:.62;padding:.08em .14em;vertical-align:.04em}
+.filled{color:inherit}
