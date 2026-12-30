@@ -9,6 +9,11 @@
     var open = document.body.classList.toggle("nav-open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
   });
+  document.addEventListener("click", function(e){
+    if (document.body.classList.contains("nav-open") && !e.target.closest(".menu") && !e.target.closest(".burger")){
+      document.body.classList.remove("nav-open"); if (burger) burger.setAttribute("aria-expanded","false");
+    }
+  });
   document.querySelectorAll(".menu a").forEach(function(a){
     a.addEventListener("click", function(){ document.body.classList.remove("nav-open"); });
   });
